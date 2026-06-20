@@ -1,0 +1,238 @@
+PART A: THEORY QUESTIONS
+
+1. Execution Context
+
+- What is Execution Context in JavaScript?
+
+Answer:  The execution context is an internal data structure that contains information about the function execution such as the current location of the control flow, what are the current variables, what is the value of this and few other internal details.
+
+
+
+- Explain Global Execution Context and Function Execution Context.
+
+Answer:
+
+Global Execution: The executions started when JavaScript programs starts. It contains global variables and functions
+Example:-
+let x = 10;
+
+function greet() {
+    console.log("Hello");
+}
+
+Here, x and greet() belong to the Global Execution Context.
+
+**Function Execution : The execution is every time when a new function is evoked. It stores the functions, local variables, parameters and execution details.
+Example:-
+function add(a, b) {
+    let sum = a + b;
+    return sum;
+}
+
+add(6, 3);
+
+Calling add() creates a separate Function Execution Context.
+
+- What happens during the Creation Phase and Execution Phase?
+
+Answers: During the Creation Phase the memory allocated for variables and functions. The variables are initialized with (undefined). The scope chain and this value are established and no code generally executed during this phase.
+
+On the other hand, Execution Phase, here the JavaScript executes the code line by line, one by one where actual values assigned to variables. The function calls are executed perfectly and new function's execution contexts are created when it is called. 
+
+
+
+2. Event Loop
+
+- What is the JavaScript Event Loop?
+
+Answers: Event loops is a mechanism where there's an endless loop where the engine waits for task, execute them and sleep, waiting for more tasks . Basically it performs the asynchronous operations without blocking executions of other code.
+
+
+
+- Why is JavaScript called Single Threaded?
+
+Answers: JavaScript is called Single Threaded because it can executes one operation a time using Single tack only. 
+
+- Explain the relationship between Call Stack, Web APIs, Callback Queue, and Event Loop.
+
+Answers:  
+
+i) Call Stack :-  keeps track of current execution and works in LIFO (last in first out)
+
+ii) Web API's :- provided by the environment like node.js or browser, handle asynchronous task like - setTimeout(), setInterval(), DOM Events and fetch request.
+
+iii) Callback Queue :- Store callbacks of asynchronous operations
+ 
+iv)Event Loop :- Continuously checks whether stack empty or not and  anything to Callback Queue.
+
+
+3. setTimeout() and setInterval()
+
+- What is setTimeout()?
+Answer: setTImeout() executes a certain function once after a timed delay. 
+Exg:- setTimeout (function,milliseconds);  [syntax]
+
+setTimeout(() => {
+    console.log("Hello");
+}, 2000);
+
+- What is setInterval()?
+Answer: setInterval() repeatedly executely a function after a specified interval.
+Exg:- setInterval (function,milliseconds);  [syntax]
+
+setInterval(() => {
+    console.log("Hello");
+}, 2000);
+
+
+- What is the difference between setTimeout() and setInterval()?
+Answer: 
+setTimeout()	 setInterval()
+Execute only once	Execute multiple and repeated
+Used for delay	Used for repeat
+Runs after a specified time	Runs every specified interval
+
+
+- Write a program that prints "Hello World" after 3 seconds.
+
+Answer:
+ setTimeout(() => {
+    console.log("Hello World");
+}, 3000);
+
+o/p: Hello World [after 3 sec]
+
+
+- Create a digital clock using setInterval().
+
+Answer:
+
+setInterval(() => {
+    let now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    console.log(`${hours}:${minutes}:${seconds}`);
+}, 1000);
+
+
+
+4. Callback Functions
+
+- What is a Callback Function?
+Answer: A callback function is mainly a function passed as an argument to another function and later it executes. 
+
+- Why are callbacks used?
+Answers: Callbacks are used to handle asynchronous operations, to execute code after completing a task, to improve code reusability and to event handling. 
+
+- Create a function that receives another function as a parameter and executes it.
+
+Answer: 
+function greet() 
+{
+  console.log("Whatsup!!!");
+}
+
+function executef(callback)
+{
+ callback();
+}
+
+executef(greet);
+
+o/p : Whatsup!!!
+
+
+
+
+5. Promise
+
+- What is a Promise?
+Answer:  A promise is an object that encapsulates the result of an asynchronous operations. 
+
+- Explain Promise States:
+Answer: 
+
+  - Pending : It is mainly indicating that asynchronous operations are in progress 
+
+  - Fulfilled : Depending on the result, the asynchronous operation here are completed.  
+
+  - Rejected : Depending on the result, the asynchronous operation here are failed and promise is rejected.  
+
+- Create a Promise that resolves after 2 seconds.
+Answer: 
+
+const myPromise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        resolve("Promise resolved!");
+    }, 2000);
+});
+
+- Handle both success and error using .then() and .catch().
+Answer:
+
+const myPromise = new Promise((resolve, reject) => {
+    let success = true;
+
+    if (success) {
+        resolve("Operation successful");
+    } else {
+        reject("Operation failed");
+    }
+});
+
+myPromise .then(result => {
+        console.log(result);
+    })
+    .catch(error => {
+        console.log(error);
+    });
+
+
+
+6. Async/Await
+
+- What is async?
+Answer: async is a keyword that  generally allows to define a function that handles asynchronous operations
+
+syntax: 
+async function hello() {
+    return "Hello World";
+}
+- What is await?
+Answer: await is keyword to wait for a Promise to settle either in a resolved or rejected state. It is only used in async function. 
+
+syntax:
+await fetchData();
+
+- How does async/await improve code readability?
+Answer: 
+
+i) Makes the asynchronous codes looks synchronous.
+ii) Eliminates excessive .then() chaining.
+iii) Makes code easier to understand.
+iv) Fixed the errors using try...catch.
+
+- Convert a Promise-based example into async/await.
+Answer: 
+
+function fetchData() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("Data received");
+        }, 2000);
+    });
+}
+
+async function getData() {
+    try {
+        const data = await fetchData();
+        console.log(data);
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+getData();

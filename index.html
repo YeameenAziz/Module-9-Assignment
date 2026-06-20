@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM MANIPULATION PRACTICE</title>
+</head>
+
+<body>
+    <!-- PART B: DOM MANIPULATION PRACTICE -->
+
+    <!--1. Select an element using: getElementById(), querySelector(),querySelectorAll() -->
+
+    <h1 id="title">Hello World</h1>
+    <p class="paragraph">This is a paragraph.</p>
+    <p class="paragraph">This is another paragraph.</p>
+    <button id="changeTextBtn">Change Text</button>
+
+
+    <script>
+        //1) 
+        //Using getElementById()
+        const heading = document.getElementById("title");
+        console.log(heading);
+
+        //Using querySelector()
+        const firstParagraph = document.querySelector(".paragraph");
+        console.log(firstParagraph);
+
+        //Using querySelectorAll()
+        const allParagraphs = document.querySelectorAll(".paragraph");
+        console.log(allParagraphs);
+
+
+        //2) Change into text, html and css content of an element
+        const changeTextBtn = document.getElementById("changeTextBtn");
+        changeTextBtn.addEventListener("click", function () {
+            // Change text content
+            heading.textContent = "Welcome to DOM Manipulation";
+
+            // Change HTML content
+            firstParagraph.innerHTML = "<strong>This is the first paragraph.</strong>";
+
+            // Change CSS content
+            allParagraphs.forEach(paragraph => {
+                paragraph.style.color = "red";
+                paragraph.style.fontSize = "30px";
+            });
+        });
+
+        //3) Create and append new elements dynamically.
+        const newParagraph = document.createElement("p");
+        newParagraph.textContent = "This is a dynamically created paragraph.";
+        document.body.appendChild(newParagraph);
+
+        //4) Remove an element from the DOM.
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove Paragraphs";
+        document.body.appendChild(removeBtn);
+
+        // Add event listener to remove paragraphs
+        removeBtn.addEventListener("click", function () {
+            allParagraphs.forEach(paragraph => {
+                paragraph.remove();
+            });
+        });
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
